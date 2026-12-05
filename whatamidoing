@@ -5,7 +5,7 @@ public class SudokuNum2d {
     static Scanner scanner = new Scanner(System.in);
     static Random random = new Random();
 
-    static void main() {
+    public static void main(String[] args) {
         int[][] arr = dashboard();
         //fillDashboardTest(arr);
         fillDashboard(arr);
@@ -13,7 +13,7 @@ public class SudokuNum2d {
         System.out.println();
         //getDashboardRow(arr);
         printFullDashboardRowByRow(arr);
-       // printOneRow(arr, 1);
+        // printOneRow(arr, 1);
     }
 
     private static void printOneRow(int[][] arr, int row) {
@@ -92,20 +92,51 @@ public class SudokuNum2d {
             //dashboard[0][i] = random.nextInt(0, 9);
         }*/
         for (int i = 0; i < dashboard.length; i++) {
-            int num = random.nextInt(1, 10);
-            while(checkIfExist(dashboard,num)){
+            for (int j = 0; j < dashboard.length; j++) {
+                int num = random.nextInt(1, 10);
 
-                num = random.nextInt(1, 10);
-
+                while(checkIfExistCol(dashboard,j,num)){
+                    num = random.nextInt(1, 10);
+                } while(checkIfExistRow(dashboard,i,num)){
+                    num = random.nextInt(1, 10);
+                } while(checkIfExistCell(dashboard,i,j,num)){
+                    num= random.nextInt(1, 10);
+                }
+                dashboard[i][j]=num;
             }
-            dashboard[i][j]=num;
 
         }
         return dashboard;
     }
-    private static boolean checkIfExist(int[][] arr, int num) {
+
+    private static boolean checkIfExistCell(int[][] arr, int row, int col, int num) {
+       for (int i = 0; i < (i/3)+3; i++) {
+           i = (i/3)*3;
+            if (arr[i][col] == num){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean checkIfExist(int[][] arr, int row, int col,int num) {
+        if (checkIfExistCol(arr, col, num))
+            return true;
+        if(checkIfExistRow(arr, row, num))
+            return true;
+        return false;
+    }
+    private static boolean checkIfExistCol(int[][] arr, int col, int num) {
         for (int i = 0; i < arr.length; i++) {
-            if (arr[i][0] == num){
+            if (arr[i][col] == num){
+                return true;
+            }
+        }
+        return false;
+    }
+    private static boolean checkIfExistRow(int[][] arr, int row, int num) {
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[row][i] == num){
                 return true;
             }
         }
