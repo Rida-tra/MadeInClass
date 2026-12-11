@@ -110,10 +110,14 @@ public class SudokuNum2d {
     }
 
     private static boolean checkIfExistCell(int[][] arr, int row, int col, int num) {
-       for (int i = 0; i < (i/3)+3; i++) {
-           i = (i/3)*3;
-            if (arr[i][col] == num){
-                return true;
+        int num1 = (row / 3) * 3;
+        int num2 = (col / 3) * 3;
+
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if(arr[num1 + i][num2 + j] == num){
+                    return true;
+                }
             }
         }
         return false;
