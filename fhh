@@ -1,0 +1,120 @@
+import java.util.Random;
+
+public class Program {
+    static Random random = new Random();
+    public static void main(String[] args) {
+        int[][] dashBoard = new int[9][9];
+
+        fillDashboard(dashBoard);
+        printDashboard(dashBoard);
+    }
+
+    // 1. هل الرقم موجود على شمال الخانة بنفس السطر؟
+    private static boolean existsInRow(int[][] dashBoard, int row, int col, int num) {
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                if(num == dashBoard[row][j]){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    // 2. هل الرقم موجود فوق الخانة بنفس العمود؟
+    private static boolean existsInColumn(int[][] dashBoard, int row, int col, int num) {
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                if(num == dashBoard[i][col]){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    // 3. هل الرقم موجود داخل المربّع 3×3 اللي بتنتمي إله الخانة؟
+    private static boolean existsInBox(int[][] dashBoard, int row, int col, int num) {
+        //      0           1       1       1           2       3       2
+        // 0,0      0,1         0,2     |   0,3    0,4     0,5  |     0,6   0,7     0,8
+        // 1,0      1,1         1,2     |   1,3    1,4     1,5  |     1,6   1,7     1,8
+        // 2,0      2,1         2,2     |   2,3    2,4     2,5  |     2,6   2,7     2,8
+        int startCol = (col / 3) *3;
+        int endCol = startCol + 3;
+
+         int startRow = (row / 3) *3;
+        int endRow = startRow + 3;
+
+        for (int i = startRow; i < startRow+3; i++) {
+            for (int j = startCol; j < startCol+3; j++) {
+                if(num == dashBoard[i][j]  ){
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    // مسموح نحطّ الرقم إذا كان غايب عن السطر والعمود والمربّع
+    private static boolean canPlace(int[][] dashBoard, int row, int col, int num) {
+        return !existsInRow(dashBoard, row, col, num)
+                && !existsInColumn(dashBoard, row, col, num)
+                && !existsInBox(dashBoard, row, col, num);
+    }
+
+    // تعبئة لوحة فاضية من اليسار لليمين، سطر سطر
+    private static void fillDashboard(int[][] dashBoard) {
+        int row = 0;
+        int col = 0;
+
+        while (row < 9) {
+            // الخانة الفاضية بنبدأ فيها من 1.
+            // إذا رجعنا لخانة سابقة، بنكمّل من الرقم اللي بعده.
+            int num = dashBoard[row][col] + 1;//1/2
+            dashBoard[row][col] = 0;//
+
+            while (num <= 9 && !canPlace(dashBoard, row, col, num)) {
+                num++;
+            }
+
+            if (num <= 9) {
+                dashBoard[row][col] = num;
+                col++;
+
+                if (col == 9) {
+                    row++;
+                    col = 0;
+                }
+            } else {
+                // جرّبنا كل الأرقام. بنرجع نغيّر الخانة السابقة.
+                col--;
+
+                if (col < 0) {
+                    row--;
+                    col = 8;
+                }
+            }
+        }
+    }
+
+    private static void printDashboard(int[][] dashBoard) {
+        for (int row = 0; row < 9; row++) {
+            if (row % 3 == 0) {
+                System.out.println("+-------+-------+-------+");
+            }
+
+            for (int col = 0; col < 9; col++) {
+                if (col % 3 == 0) {
+                    System.out.print("| ");
+                }
+                System.out.print(dashBoard[row][col] + " ");
+            }
+
+            System.out.println("|");
+        }
+
+        System.out.println("+-------+-------+-------+");
+    }
+}
+
